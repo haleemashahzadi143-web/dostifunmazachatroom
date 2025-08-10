@@ -1,0 +1,84 @@
+I can send you the HTML file you can host. Here’s the final version for download:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dosti Fun Maza Chatroom</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-size: 24px;
+    }
+    #chatbox {
+      height: 400px;
+      border: 1px solid #ccc;
+      overflow-y: scroll;
+      padding: 10px;
+      margin: 10px;
+      background: #f9f9f9;
+    }
+    #messageInput {
+      width: 80%;
+      padding: 10px;
+      margin: 10px;
+    }
+    #sendBtn {
+      padding: 10px 15px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #sendBtn:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <header>Dosti Fun Maza Chatroom</header>
+  <div id="chatbox"></div>
+  <input type="text" id="messageInput" placeholder="Type your message...">
+  <button id="sendBtn">Send</button>
+
+  <script>
+    const chatbox = document.getElementById('chatbox');
+    const messageInput = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function addMessage(msg) {
+      const p = document.createElement('p');
+      p.textContent = msg;
+      chatbox.appendChild(p);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', () => {
+      const msg = messageInput.value.trim();
+      if (msg) {
+        addMessage('You: ' + msg);
+        messageInput.value = '';
+      }
+    });
+
+    messageInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        sendBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+Save it as `index.html` and upload to any free hosting like **Netlify** or **GitHub Pages** to make it live.
